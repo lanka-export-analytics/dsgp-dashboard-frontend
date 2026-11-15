@@ -1,11 +1,15 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import "./index.css";
-import App from "./App.jsx";
-import LoginPage from "./page/LoginPage";
-
-createRoot(document.getElementById("root")).render(
-  <StrictMode>
-    <App />
-  </StrictMode>
+// Standalone preview only. This file is not your existing app's src/main.jsx.
+import React from 'react';
+import {createRoot} from 'react-dom/client';
+import {BrowserRouter,Routes,Route,Navigate} from 'react-router-dom';
+import DashboardRoutes from '../src/DashboardRoutes';
+createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/dashboard/*" element={<DashboardRoutes loginPath="/dashboard"/>}/>
+        <Route path="*" element={<Navigate to="/dashboard" replace/>}/>
+      </Routes>
+    </BrowserRouter>
+  </React.StrictMode>
 );
