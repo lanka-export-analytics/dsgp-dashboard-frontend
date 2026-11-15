@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from 'react';
-import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { Icon, path, Button } from '../../UI/DashboardUI';
-import { useDashboard } from '../services/DashboardContext';
-import { DEMO } from '../services/dashboardData';
+import { useEffect, useState } from 'react';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { Icon, Button } from '../../UI/DashboardUI';
+import { path } from '../../UI/navigation';
+import { useDashboard } from '../services/dashboardState';
 import '../../UI/dashboard.css';
 const nav = [['Overview', '', 'overview'], ['Market Explorer', 'markets', 'globe'], ['Product Analysis', 'products', 'box'], ['Country Comparison', 'compare', 'compare'], ['Risk & Trade Barriers', 'risk', 'shield'], ['Reports & Exports', 'reports', 'report'], ['Saved Analyses', 'saved', 'bookmark']];
 const account = [['Help & Guidance', 'help', 'help'], ['User Profile', 'profile', 'user'], ['Settings', 'settings', 'settings']];
@@ -14,7 +14,7 @@ function activeSection(loc) {
         return 'markets';
     return tail;
 }
-export default function DashboardLayout() { const [collapsed, setCollapsed] = useState(false), [mobile, setMobile] = useState(false), [alerts, setAlerts] = useState(false); const loc = useLocation(), navigate = useNavigate(), { profile, notice, setNotice } = useDashboard(); useEffect(() => { window.scrollTo(0, 0); setAlerts(false); }, [loc.pathname]); const current = activeSection(loc); const currentTitle = [...nav, ...account].find(x => x[1] === current)?.[0] || 'Overview'; const initials = profile.name.trim().split(/\s+/).map(s => s[0]).join('').slice(0, 2).toUpperCase() || 'NP'; const links = items => items.map(([label, route, icon]) => <NavLink key={label} to={path(route)} end={route === ''} className={`le-nav-item ${current === route ? 'is-active' : ''}`} onClick={() => setMobile(false)} aria-current={current === route ? 'page' : undefined} title={collapsed ? label : undefined}>
+export default function DashboardLayout() { const [collapsed, setCollapsed] = useState(false), [mobile, setMobile] = useState(false), [alerts, setAlerts] = useState(false); const loc = useLocation(), { profile, notice, setNotice } = useDashboard(); useEffect(() => { window.scrollTo(0, 0); }, [loc.pathname]); const current = activeSection(loc); const currentTitle = [...nav, ...account].find(x => x[1] === current)?.[0] || 'Overview'; const initials = profile.name.trim().split(/\s+/).map(s => s[0]).join('').slice(0, 2).toUpperCase() || 'NP'; const links = items => items.map(([label, route, icon]) => <NavLink key={label} to={path(route)} end={route === ''} className={`le-nav-item ${current === route ? 'is-active' : ''}`} onClick={() => setMobile(false)} aria-current={current === route ? 'page' : undefined} title={collapsed ? label : undefined}>
   <Icon name={icon}/>
   <span>
     {label}
@@ -65,14 +65,13 @@ export default function DashboardLayout() { const [collapsed, setCollapsed] = us
         </strong>
       </div>
       <div className="le-header-right">
-        <span className="le-snapshot">Demo snapshot · {DEMO.snapshot}</span>
         <div className="le-alert-wrap">
           <button className="le-icon-btn" aria-label="Notifications" aria-expanded={alerts} onClick={() => setAlerts(v => !v)}>
             <Icon name="bell"/>
           </button>
           {alerts && <div className="le-popover">
             <strong>Notifications</strong>
-            <p>No new notifications. This is a demo workspace.</p>
+            <p>No new notifications.</p>
             <Button variant="secondary" to={path('settings')} onClick={() => setAlerts(false)}>Notification preferences</Button>
           </div>}
         </div>

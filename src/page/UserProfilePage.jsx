@@ -1,8 +1,9 @@
-import React, { useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useDashboard } from '../services/DashboardContext';
-import { DEFAULT_PROFILE } from '../services/dashboardData';
-import { PageHeader, Card, Button, Field, Input, Select, ProductSelect, Notice, Dialog, Icon, path } from '../../UI/DashboardUI';
+import { DEFAULT_PROFILE } from '../services/dashboardPreferences';
+import { useDashboard } from '../services/dashboardState';
+import { PageHeader, Card, Button, Field, Input, Select, Notice, Dialog } from '../../UI/DashboardUI';
+import { path } from '../../UI/navigation';
 export default function UserProfilePage({ onSignOut, onChangePassword, loginPath = '/login' }) {
     const { profile, setProfile, notify } = useDashboard(), navigate = useNavigate();
     const [draft, setDraft] = useState({ ...DEFAULT_PROFILE, ...profile }), [dialog, setDialog] = useState(null), [fileError, setFileError] = useState('');
@@ -41,8 +42,8 @@ export default function UserProfilePage({ onSignOut, onChangePassword, loginPath
             <h2>
               {draft.name.trim() || 'Exporter profile'}
             </h2>
-            <p>Personal workspace · {draft.country || 'Sri Lanka'}</p>
-            <span className="le-positive le-small">Demo account · Local profile</span>
+            <p>Personal workspace · {draft.country || 'Country not set'}</p>
+            <span className="le-positive le-small">Profile information</span>
           </div>
           <input ref={fileRef} type="file" accept="image/png,image/jpeg,image/webp" hidden onChange={upload}/>
           <Button variant="secondary" onClick={() => fileRef.current?.click()} icon="edit">Change photo</Button>
@@ -58,7 +59,7 @@ export default function UserProfilePage({ onSignOut, onChangePassword, loginPath
             <Field label="Full name">
               <Input value={draft.name} placeholder="Enter full name" onChange={e => update('name', e.target.value)} autoComplete="name" maxLength={100}/>
             </Field>
-            <Field label="Email address" help="For the demo profile only; this does not change your authentication email.">
+            <Field label="Email address" help="Your authentication email is managed by your sign-in provider.">
               <Input type="email" value={draft.email} placeholder="name@example.com" onChange={e => update('email', e.target.value)} autoComplete="email"/>
             </Field>
             <Field label="Phone number (optional)">
@@ -83,9 +84,6 @@ export default function UserProfilePage({ onSignOut, onChangePassword, loginPath
                 <option>Other</option>
               </Select>
             </Field>
-            <Field label="Primary product interest">
-              <ProductSelect value={draft.productId} onChange={v => update('productId', v)}/>
-            </Field>
             <Field label="Export experience">
               <Select value={draft.experience} onChange={e => update('experience', e.target.value)}>
                 <option value="">Select experience</option>
@@ -102,8 +100,8 @@ export default function UserProfilePage({ onSignOut, onChangePassword, loginPath
           </div>
         </Card>
       </form>
-      <Card title="Your workspace" description="Manage analysis defaults and access your saved work.">
-        <ProfileRow title="Analysis preferences" description="Default product, ranking criteria, currency and export format.">
+      <Card title="Your workspace" description="Manage your preferences and workspace.">
+        <ProfileRow title="Workspace preferences" description="Manage language, reports and notification preferences.">
           <Button variant="secondary" to={path('settings')}>Open Settings</Button>
         </ProfileRow>
         <ProfileRow title="Saved analyses" description="Review previous market research and shortlisted destinations.">
@@ -121,12 +119,12 @@ export default function UserProfilePage({ onSignOut, onChangePassword, loginPath
           <Button variant="secondary" icon="logout" onClick={logout}>Sign out</Button>
         </ProfileRow>
       </Card>
-      <Notice>Profile details are stored only in your browser for this frontend demo. Connect your backend before using real customer data.</Notice>
+      <Notice>Profile details are stored in this browser on this device.</Notice>
       {dialog && <Dialog title={dialog === 'password' ? 'Change password' : 'Remove local profile data?'} onClose={() => setDialog(null)} footer={dialog === 'password' ? <Button onClick={() => setDialog(null)}>Close</Button> : <>
         <Button variant="secondary" onClick={() => setDialog(null)}>Cancel</Button>
         <Button variant="danger" onClick={() => { setProfile({ ...DEFAULT_PROFILE }); setDraft({ ...DEFAULT_PROFILE }); setDialog(null); notify('Local profile information removed.'); }}>Remove profile data</Button>
       </>}>
-        {dialog === 'password' ? <p>Connect the password-change action to your authentication backend. No password is stored or changed by this demo.</p> : <p>This removes your demo profile details from the browser. Your settings and saved analyses will remain.</p>}
+        {dialog === 'password' ? <p>Your authentication provider must be connected to change your password.</p> : <p>This removes your profile details from this browser. Your settings will remain.</p>}
       </Dialog>}
     </div>;
 }

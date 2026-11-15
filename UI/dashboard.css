@@ -1,4 +1,3 @@
-
 @import "tailwindcss";
 
 @theme {
@@ -274,10 +273,6 @@
 .le-header-right {
   gap: 14px;
 }
-.le-snapshot {
-  font-size: 11px;
-  white-space: nowrap;
-}
 .le-icon-btn {
   display: inline-flex;
   align-items: center;
@@ -367,25 +362,6 @@
   display: flex;
   flex-direction: column;
   gap: 22px;
-}
-.le-demo {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  background: #fff7e9;
-  border: 1px solid #f1e1c3;
-  color: #996719;
-  border-radius: 8px;
-  padding: 10px 14px;
-  font-size: 11px;
-  line-height: 1.5;
-}
-.le-demo strong {
-  font-size: 12px;
-}
-.le-demo span {
-  margin-left: auto;
 }
 .le-page-heading {
   display: flex;
@@ -2368,9 +2344,6 @@
   .le-header-right {
     gap: 9px;
   }
-  .le-snapshot {
-    display: none;
-  }
   .le-filter-grid {
     grid-template-columns: repeat(2,minmax(0,1fr));
   }
@@ -2379,9 +2352,6 @@
   }
   .le-saved-filters .le-search {
     grid-column: auto;
-  }
-  .le-demo span {
-    margin-left: 0;
   }
   .le-steps {
     padding: 12px;

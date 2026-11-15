@@ -1,16 +1,9 @@
 // Standalone preview only. This file is not your existing app's src/main.jsx.
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Routes, Route, Navigate, useNavigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import DashboardRoutes from './DashboardRoutes';
-import LoginPage from './page/LoginPage';
-
-function LoginRoute() {
-  const navigate = useNavigate();
-  const goToDashboard = () => navigate('/dashboard', { replace: true });
-
-  return <LoginPage onLogin={goToDashboard} onDemo={goToDashboard} />;
-}
+import LoginRoute from './page/LoginRoute';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
