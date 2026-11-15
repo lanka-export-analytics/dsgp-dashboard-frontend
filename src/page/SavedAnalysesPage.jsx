@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useDashboard } from '../services/DashboardContext';
 import { getProduct, fmt } from '../services/dashboardData';
-import { PageHeader, Card, Button, Search, Field, Select, Table, Badge, Empty, Dialog, Input, Icon, path, Notice } from '../UI/DashboardUI';
+import { PageHeader, Card, Button, Search, Field, Select, Table, Badge, Empty, Dialog, Input, Icon, path, Notice } from '../../UI/DashboardUI';
 export default function SavedAnalysesPage() {
     const { saved, setSaved, openSaved, notify } = useDashboard();
     const [query, setQuery] = useState(''), [sort, setSort] = useState('new'), [dialog, setDialog] = useState(null), [newName, setNewName] = useState('');

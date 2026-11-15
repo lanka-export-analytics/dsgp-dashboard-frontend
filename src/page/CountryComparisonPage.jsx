@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { useDashboard } from '../services/DashboardContext';
 import { CRITERIA, fmt, getProduct } from '../services/dashboardData';
-import { PageHeader, Card, Button, Field, Select, Country, Score, Badge, Progress, TrendChart, Table, Empty, Notice, Icon, path } from '../UI/DashboardUI';
-import { AnalysisStatus, SaveAnalysisButton } from '../UI/AnalysisWidgets';
+import { PageHeader, Card, Button, Field, Select, Country, Score, Badge, Progress, TrendChart, Table, Empty, Notice, Icon, path } from '../../UI/DashboardUI';
+import { AnalysisStatus, SaveAnalysisButton } from '../../UI/AnalysisWidgets';
 export default function CountryComparisonPage() {
     const { analysis, rows, compareIds, setCompareIds } = useDashboard();
     const [addId, setAddId] = useState('');

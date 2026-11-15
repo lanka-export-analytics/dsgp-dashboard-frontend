@@ -2,8 +2,8 @@ import React, { useState, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useDashboard } from '../services/DashboardContext';
 import { fmt, getProduct, DEMO } from '../services/dashboardData';
-import { PageHeader, Card, Button, Field, Select, Country, Badge, Metric, Progress, Notice, Table, Icon, Empty, path } from '../UI/DashboardUI';
-import { AnalysisStatus } from '../UI/AnalysisWidgets';
+import { PageHeader, Card, Button, Field, Select, Country, Badge, Metric, Progress, Notice, Table, Icon, Empty, path } from '../../UI/DashboardUI';
+import { AnalysisStatus } from '../../UI/AnalysisWidgets';
 const checks = ['Confirm your exact HS classification and destination tariff treatment.', 'Check current product-specific non-tariff measures and documentation.', 'Obtain a current freight quote and verify shipping arrangements.', 'Review currency exposure, payment terms and country-level risks.', 'Confirm all information with official authorities or a qualified trade adviser.'];
 export default function RiskAndBarrierPage() { const { analysis, rows } = useDashboard(), [params] = useSearchParams(); const [selected, setSelected] = useState(params.get('market') || ''), [filter, setFilter] = useState('All risks'), [checked, setChecked] = useState([]); const m = rows.find(r => r.id === selected) || rows[0]; const visible = rows.filter(r => filter === 'All risks' || r.riskLabel === filter); return <div className="le-page">
   <PageHeader kicker="VERIFY / TRADE BARRIERS" title="Know what needs a closer look." description="Understand tariff costs, non-tariff measures and country risk before making an export decision." action={<Button variant="secondary" to={path('markets')} icon="back">Explore markets</Button>}/>

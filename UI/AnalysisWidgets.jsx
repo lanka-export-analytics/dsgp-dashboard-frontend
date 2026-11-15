@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useDashboard } from '../services/DashboardContext';
-import { CRITERIA, fmt, getProduct, DEMO } from '../services/dashboardData';
+import { useDashboard } from '../src/services/DashboardContext';
+import { CRITERIA, fmt, getProduct, DEMO } from '../src/services/dashboardData';
 import { Button, Card, Country, Score, Badge, Table, Progress, Dialog, Field, Input, Empty, Notice, path } from './DashboardUI';
 export function AnalysisStatus() {
     const { loading, error, retry } = useDashboard();

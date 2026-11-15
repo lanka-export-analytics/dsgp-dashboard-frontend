@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { useDashboard } from '../services/DashboardContext';
 import { CRITERIA, DEMO, getProduct, fmt, SOURCE_NOTES } from '../services/dashboardData';
 import { downloadCSV } from '../services/exportReport';
-import { PageHeader, Card, Button, Field, Input, Select, Badge, Notice, Table, Country, Score, Icon, Empty, AnalysisSteps, path } from '../UI/DashboardUI';
-import { AnalysisStatus, SaveAnalysisButton } from '../UI/AnalysisWidgets';
+import { PageHeader, Card, Button, Field, Input, Select, Badge, Notice, Table, Country, Score, Icon, Empty, AnalysisSteps, path } from '../../UI/DashboardUI';
+import { AnalysisStatus, SaveAnalysisButton } from '../../UI/AnalysisWidgets';
 export default function ReportPage() {
     const { settings, analysis, rows, loading, error, result, notify } = useDashboard();
     const [format, setFormat] = useState(settings.exportFormat === 'PDF' ? 'PDF' : 'CSV'), [title, setTitle] = useState(`${getProduct(analysis.productId).name} — market analysis`), [method, setMethod] = useState(settings.includeMethodology), [coverage, setCoverage] = useState(settings.includeCoverage), [scope, setScope] = useState('all');

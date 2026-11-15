@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Icon, path, Button } from '../../UI/DashboardUI';
-import { useDashboard } from '../../services/DashboardContext';
-import { DEMO } from '../../services/dashboardData';
+import { useDashboard } from '../services/DashboardContext';
+import { DEMO } from '../services/dashboardData';
 import '../../UI/dashboard.css';
 const nav = [['Overview', '', 'overview'], ['Market Explorer', 'markets', 'globe'], ['Product Analysis', 'products', 'box'], ['Country Comparison', 'compare', 'compare'], ['Risk & Trade Barriers', 'risk', 'shield'], ['Reports & Exports', 'reports', 'report'], ['Saved Analyses', 'saved', 'bookmark']];
 const account = [['Help & Guidance', 'help', 'help'], ['User Profile', 'profile', 'user'], ['Settings', 'settings', 'settings']];

@@ -2,8 +2,8 @@ import React from 'react';
 import { useParams } from 'react-router-dom';
 import { useDashboard } from '../services/DashboardContext';
 import { CRITERIA, fmt, getProduct, DEMO } from '../services/dashboardData';
-import { PageHeader, Card, Button, Country, Score, Badge, Metric, Progress, TrendChart, Notice, Empty, Icon, path } from '../UI/DashboardUI';
-import { AnalysisStatus, ScoreBreakdown } from '../UI/AnalysisWidgets';
+import { PageHeader, Card, Button, Country, Score, Badge, Metric, Progress, TrendChart, Notice, Empty, Icon, path } from '../../UI/DashboardUI';
+import { AnalysisStatus, ScoreBreakdown } from '../../UI/AnalysisWidgets';
 export default function CountryProfilePage() {
     const { countryId } = useParams();
     const { rows, analysis, compareIds, toggleCompare, loading } = useDashboard();

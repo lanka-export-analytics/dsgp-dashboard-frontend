@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { useDashboard } from '../services/DashboardContext';
 import { fmt, getProduct } from '../services/dashboardData';
-import { PageHeader, Card, Button, Search, RegionSelect, Field, Select, MarketMap, Country, Score, Badge, Progress, Notice, Empty, Metric, path } from '../UI/DashboardUI';
-import { RankingTable, AnalysisStatus } from '../UI/AnalysisWidgets';
+import { PageHeader, Card, Button, Search, RegionSelect, Field, Select, MarketMap, Country, Score, Badge, Progress, Notice, Empty, Metric, path } from '../../UI/DashboardUI';
+import { RankingTable, AnalysisStatus } from '../../UI/AnalysisWidgets';
 export default function MarketExplorerPage() { const { analysis, rows, compareIds, toggleCompare, setCompareIds } = useDashboard(); const [query, setQuery] = useState(''), [region, setRegion] = useState('All regions'), [sort, setSort] = useState('score'), [complete, setComplete] = useState(false), [selected, setSelected] = useState(''); const markets = useMemo(() => rows.filter(m => (region === 'All regions' || m.region === region) && (!complete || m.eligible) && (`${m.name} ${m.region} ${m.code}`.toLowerCase().includes(query.toLowerCase()))).sort((a, b) => sort === 'name' ? a.name.localeCompare(b.name) : sort === 'growth' ? b.growth - a.growth : sort === 'demand' ? b.imports - a.imports : (b.score ?? -1) - (a.score ?? -1)), [rows, query, region, sort, complete]); const bestMarket = markets.filter(m => m.eligible).reduce((best, m) => !best || m.score > best.score ? m : best, null); const market = markets.find(m => m.id === selected) || markets[0]; const chosen = compareIds.filter(id => rows.some(m => m.id === id && m.eligible)); return <div className="le-page">
   <PageHeader kicker={`DISCOVER / ${getProduct(analysis.productId).name.toUpperCase()}`} title="Explore the markets behind the scores." description="Discover destination markets, explore key indicators, and select the countries you want to compare." action={<Button to={path('products')} variant="secondary" icon="filter">Change analysis</Button>}/>
   <div className="le-metric-grid le-metric-grid--three">

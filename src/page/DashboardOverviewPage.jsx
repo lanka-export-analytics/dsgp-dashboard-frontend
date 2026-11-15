@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useDashboard } from '../services/DashboardContext';
 import { getProduct, fmt, DEMO } from '../services/dashboardData';
-import { PageHeader, Card, Button, Metric, ProductSelect, Field, RegionSelect, Country, Score, Badge, TrendChart, Empty, Icon, path } from '../UI/DashboardUI';
-import { AnalysisStatus, RankingTable } from '../UI/AnalysisWidgets';
+import { PageHeader, Card, Button, Metric, ProductSelect, Field, RegionSelect, Country, Score, Badge, TrendChart, Empty, Icon, path } from '../../UI/DashboardUI';
+import { AnalysisStatus, RankingTable } from '../../UI/AnalysisWidgets';
 export default function DashboardOverviewPage() {
   const { settings, analysis, rows, saved, openSaved } = useDashboard();
   const [product, setProduct] = useState(settings.productId), [region, setRegion] = useState(settings.region);

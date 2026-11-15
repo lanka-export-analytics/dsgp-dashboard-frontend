@@ -2,7 +2,7 @@ import React, { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useDashboard } from '../services/DashboardContext';
 import { DEFAULT_PROFILE } from '../services/dashboardData';
-import { PageHeader, Card, Button, Field, Input, Select, ProductSelect, Notice, Dialog, Icon, path } from '../UI/DashboardUI';
+import { PageHeader, Card, Button, Field, Input, Select, ProductSelect, Notice, Dialog, Icon, path } from '../../UI/DashboardUI';
 export default function UserProfilePage({ onSignOut, onChangePassword, loginPath = '/login' }) {
     const { profile, setProfile, notify } = useDashboard(), navigate = useNavigate();
     const [draft, setDraft] = useState({ ...DEFAULT_PROFILE, ...profile }), [dialog, setDialog] = useState(null), [fileError, setFileError] = useState('');

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useDashboard } from '../services/DashboardContext';
 import { DEFAULT_SETTINGS, DEFAULT_WEIGHTS, validWeights } from '../services/dashboardData';
-import { PageHeader, Card, Button, Field, ProductSelect, RegionSelect, Select, WeightEditor, Notice, Icon, Dialog, path } from '../UI/DashboardUI';
+import { PageHeader, Card, Button, Field, ProductSelect, RegionSelect, Select, WeightEditor, Notice, Icon, Dialog, path } from '../../UI/DashboardUI';
 function SettingRow({ title, description, children }) {
     return <div className="le-setting-row">
       <div>

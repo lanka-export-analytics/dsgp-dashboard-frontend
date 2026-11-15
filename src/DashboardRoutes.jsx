@@ -1,6 +1,6 @@
 import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
-import DashboardLayout from './components/layout/DashboardLayout';
+import DashboardLayout from './components/DashboardLayout';
 import { DashboardProvider } from './services/DashboardContext';
 import DashboardOverviewPage from './page/DashboardOverviewPage';
 import MarketExplorerPage from './page/MarketExplorerPage';

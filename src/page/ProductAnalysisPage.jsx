@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useDashboard } from '../services/DashboardContext';
 import { CRITERIA, PRODUCTS, DEFAULT_WEIGHTS, getProduct, validWeights } from '../services/dashboardData';
-import { PageHeader, Card, Button, AnalysisSteps, Field, ProductSelect, RegionSelect, WeightEditor, Badge, Notice, Icon, path } from '../UI/DashboardUI';
+import { PageHeader, Card, Button, AnalysisSteps, Field, ProductSelect, RegionSelect, WeightEditor, Badge, Notice, Icon, path } from '../../UI/DashboardUI';
 export default function ProductAnalysisPage() {
     const { settings, analysis, setAnalysis } = useDashboard();
     const [params] = useSearchParams();

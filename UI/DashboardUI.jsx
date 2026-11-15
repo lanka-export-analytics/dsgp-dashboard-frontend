@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useId } from 'react';
 import { Link } from 'react-router-dom';
-import { CRITERIA, DEMO, fmt, totalWeight, validWeights, REGIONS, PRODUCTS, getProduct } from '../services/dashboardData';
-import { WORLD_PATHS } from '../services/worldPaths';
+import { CRITERIA, DEMO, fmt, totalWeight, validWeights, REGIONS, PRODUCTS, getProduct } from '../src/services/dashboardData';
+import { WORLD_PATHS } from '../src/services/worldPaths';
 export const BASE = '/dashboard';
 export const path = (part = '') => `${BASE}${part ? '/' + part : ''}`;
 const shapes = { overview: <>

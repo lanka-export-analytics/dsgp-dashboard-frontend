@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { useDashboard } from '../services/DashboardContext';
 import { getProduct, fmt, CRITERIA, rankMarkets, DEFAULT_WEIGHTS, validWeights, DEMO } from '../services/dashboardData';
-import { PageHeader, Card, Button, AnalysisSteps, Metric, Country, Score, Badge, Select, Field, Notice, WeightEditor, Empty, Progress, Icon, path } from '../UI/DashboardUI';
-import { AnalysisStatus, AnalysisSummary, RankingTable, ScoreBreakdown, SensitivityTable, SaveAnalysisButton } from '../UI/AnalysisWidgets';
+import { PageHeader, Card, Button, AnalysisSteps, Metric, Country, Score, Badge, Select, Field, Notice, WeightEditor, Empty, Progress, Icon, path } from '../../UI/DashboardUI';
+import { AnalysisStatus, AnalysisSummary, RankingTable, ScoreBreakdown, SensitivityTable, SaveAnalysisButton } from '../../UI/AnalysisWidgets';
 export default function RankedMarketPage() { const { analysis, rows, result, compareIds, toggleCompare, setAnalysis, loading, error } = useDashboard(); const [selected, setSelected] = useState(''), [scenario, setScenario] = useState(null); const eligible = rows.filter(m => m.eligible), top = eligible[0], market = eligible.find(m => m.id === selected) || top, product = getProduct(analysis.productId); const chosen = compareIds.filter(id => eligible.some(m => m.id === id)); const movement = result?.sensitivity || []; const scenarioRows = useMemo(() => scenario && validWeights(scenario) ? rankMarkets({ ...analysis, weights: scenario }) : [], [scenario, analysis]); return <div className="le-page">
   <PageHeader kicker="ANALYSIS / RESULTS" title="Your shortlist, with the why behind it." description="Understand the market scores, investigate the trade-offs and compare how different priorities change your recommendations." action={<>
     <SaveAnalysisButton />
