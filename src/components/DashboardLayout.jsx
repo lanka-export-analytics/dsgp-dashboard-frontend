@@ -32,11 +32,6 @@ export default function DashboardLayout() { const [collapsed, setCollapsed] = us
         <small>INTELLIGENCE</small>
       </div>
     </Link>
-    <div className="le-workspace">
-      <Icon name="box"/>
-      <span>Exporter workspace</span>
-      <Icon name="down" size={13}/>
-    </div>
     <nav aria-label="Main navigation" className="le-nav">
       {links(nav)}
     </nav>
