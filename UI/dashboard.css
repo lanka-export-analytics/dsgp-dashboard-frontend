@@ -1,4 +1,10 @@
-/* LankaExport Intelligence — styles scoped to dashboard, not Login/Landing. */
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
 .le-app {
   --le-green: #124d3b;
   --le-accent: #16845d;

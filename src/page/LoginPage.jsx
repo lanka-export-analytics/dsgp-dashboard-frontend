@@ -134,7 +134,7 @@ export default function LoginPage({ onLogin, onDemo, onRequestAccess, onGoogle }
             <span className="h-px flex-1 bg-[#e3e8e6]" />
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-4" noValidate>
             {/* Email */}
             <div>
               <label htmlFor="email" className="mb-1.5 block text-xs font-semibold">
